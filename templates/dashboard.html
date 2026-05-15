@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="card p-3 mt-3">
+    <h4>Total Assets</h4>
+    <h1>{{ total_assets }}</h1>
+</div>
+
+<a href="/assets/" class="btn btn-primary mt-3">
+    View Assets
+</a>
+
+{% endblock %}

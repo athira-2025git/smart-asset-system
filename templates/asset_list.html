@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Assets</h2>
+
+<a href="/assets/add/" class="btn btn-success mb-3">
+    Add Asset
+</a>
+<form method="GET" class="mb-3">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <input type="text"
+                   name="q"
+                   class="form-control"
+                   placeholder="Search assets...">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Serial</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for asset in assets %}
+
+    <tr>
+        <td>{{ asset.name }}</td>
+        <td>{{ asset.asset_type }}</td>
+        <td>{{ asset.serial_number }}</td>
+        <td>{{ asset.status }}</td>
+
+        <td>
+            <a href="/assets/edit/{{ asset.id }}/"
+               class="btn btn-warning btn-sm">
+               Edit
+            </a>
+
+            <a href="/assets/delete/{{ asset.id }}/"
+               class="btn btn-danger btn-sm">
+               Delete
+            </a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
